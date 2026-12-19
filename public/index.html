@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeloceValuate — Vehicle Resale Valuation Studio</title>
+  <link rel="stylesheet" href="/styles.css?v=4" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="navbar">
+      <div class="brand-lockup">
+        <div class="brand-emblem">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14v-5l-2.5-5h-9L5 12v5z" />
+            <circle cx="7.5" cy="17.5" r="1.8" />
+            <circle cx="16.5" cy="17.5" r="1.8" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">VeloceValuate</span>
+          <span class="brand-sub">Intelligent Resale Pricing Studio</span>
+        </div>
+      </div>
+
+      <nav class="tab-switcher" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="studio">Valuation Studio</button>
+        <button type="button" class="tab-btn" data-tab="insights">Market Insights</button>
+      </nav>
+
+      <div class="nav-right">
+        <div class="theme-switcher" role="group" aria-label="Theme mode">
+          <button type="button" class="theme-btn active" data-theme-choice="light" title="Light Mode">Light</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" title="Dark Mode">Dark</button>
+          <button type="button" class="theme-btn" data-theme-choice="midnight" title="Midnight Blue">Midnight</button>
+          <button type="button" class="theme-btn" data-theme-choice="forest" title="Emerald Slate">Emerald</button>
+        </div>
+
+        <div class="nav-meta">
+          <span class="live-dot"></span>
+          <span id="nav-records">— Vehicles Indexed</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: VALUATION STUDIO -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="hero-valuation">
+        <div class="hero-left">
+          <span class="kicker">Estimated Market Resale Value</span>
+          <div class="hero-price" id="hero-price">₹— Lakh</div>
+          <div class="hero-inr" id="hero-inr">₹— INR</div>
+          <div class="hero-vehicle-label" id="hero-vehicle-label">Select vehicle specifications below</div>
+        </div>
+
+        <div class="hero-middle">
+          <div class="range-header">
+            <span>80% Confidence Band</span>
+            <strong id="hero-range">₹— – ₹— L</strong>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-band" id="gauge-band"></div>
+            <div class="gauge-pin" id="gauge-pin"></div>
+          </div>
+          <div class="gauge-labels">
+            <span>₹0.5L</span>
+            <span id="gauge-brand-avg">Brand Avg: ₹—L</span>
+            <span>₹40L+</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="mini-metric">
+            <span>Brand Avg</span>
+            <strong id="cmp-brand-avg">₹—L</strong>
+          </div>
+          <div class="mini-metric">
+            <span>Model Avg</span>
+            <strong id="cmp-model-avg">₹—L</strong>
+          </div>
+          <div class="mini-metric">
+            <span>Market Avg</span>
+            <strong id="cmp-global-avg">₹—L</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Configurator -->
+        <form id="valuation-form" class="panel form-panel">
+          <div class="panel-head">
+            <h2>Configure Vehicle</h2>
+            <div class="quick-pills" id="quick-presets"></div>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label">City Market</span>
+            <div class="seg-group" id="seg-city"></div>
+          </div>
+
+          <div class="form-row two-up">
+            <label class="control">
+              <span class="control-label">Make / Brand</span>
+              <select id="brand" name="brand"></select>
+            </label>
+            <label class="control">
+              <span class="control-label">Model Family</span>
+              <select id="model" name="model"></select>
+            </label>
+          </div>
+
+          <label class="control" id="custom-model-wrap" style="display:none; margin-bottom:14px;">
+            <span class="control-label">Custom Model Name</span>
+            <input type="text" id="custom-model" placeholder="e.g. XUV300 W8" />
+          </label>
+
+          <div class="control-block">
+            <span class="control-label">Fuel Type</span>
+            <div class="seg-group" id="seg-fuel"></div>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label">Transmission</span>
+            <div class="seg-group" id="seg-transmission"></div>
+          </div>
+
+          <div class="form-row two-up">
+            <label class="control">
+              <span class="control-label">Ownership</span>
+              <select id="owner_type" name="owner_type"></select>
+            </label>
+            <label class="control">
+              <span class="control-label">Seller Type</span>
+              <select id="seller" name="seller"></select>
+            </label>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <span class="control-label">Registration Year</span>
+              <strong class="slider-val" id="val-year">2018</strong>
+            </div>
+            <input type="range" id="sold_year" min="2002" max="2020" step="1" value="2018" />
+            <div class="slider-scale"><span>2002</span><span>2011</span><span>2020</span></div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-top">
+              <span class="control-label">Kilometers Driven</span>
+              <strong class="slider-val" id="val-km">45,000 km</strong>
+            </div>
+            <input type="range" id="km_driven" min="2000" max="220000" step="1000" value="45000" />
+            <div class="slider-scale"><span>2,000 km</span><span>110,000 km</span><span>220,000 km</span></div>
+          </div>
+
+          <div class="specs-section">
+            <span class="control-label">Technical Specifications (Auto-filled, Editable)</span>
+            <div class="form-row three-up">
+              <label class="control">
+                <span class="mini-label">Engine (CC)</span>
+                <input type="number" id="engine_cc" min="500" max="6000" step="1" />
+              </label>
+              <label class="control">
+                <span class="mini-label">Power (bhp)</span>
+                <input type="number" id="power_bhp" min="20" max="600" step="0.5" />
+              </label>
+              <label class="control">
+                <span class="mini-label">Mileage (kmpl)</span>
+                <input type="number" id="mileage_kmpl" min="5" max="40" step="0.1" />
+              </label>
+            </div>
+            <div class="form-row two-up">
+              <label class="control">
+                <span class="mini-label">Torque (Nm)</span>
+                <input type="number" id="torque_nm" min="30" max="900" step="1" />
+              </label>
+              <label class="control">
+                <span class="mini-label">Seats</span>
+                <input type="number" id="seats" min="2" max="9" step="1" />
+              </label>
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label class="check-pill">
+              <input type="checkbox" id="is_top_trim" />
+              <span>Top Trim Variant</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" id="is_awd_4x4" />
+              <span>4x4 / AWD</span>
+            </label>
+          </div>
+
+          <button type="submit" class="submit-btn">Recalculate Valuation</button>
+        </form>
+
+        <!-- Right Output Column -->
+        <div class="output-stack">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Ensemble Model Breakdown</h3>
+              <span class="hint-text">Log-price weighted valuation</span>
+            </div>
+            <div class="model-cards" id="model-cards"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>5-Year Depreciation Trajectory</h3>
+              <span class="hint-text">Projected at +12,000 km / year</span>
+            </div>
+            <div id="projection-chart" class="svg-wrap"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>What-If Price Sensitivity</h3>
+              <span class="hint-text">Impact of changing city, gear, ownership &amp; usage</span>
+            </div>
+            <div id="sensitivity-grid" class="sensitivity-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MARKET INSIGHTS -->
+    <section id="tab-insights" class="tab-panel">
+      <div class="kpi-strip" id="kpi-strip"></div>
+
+      <div class="insights-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Average Resale Price by Brand</h3>
+            <span class="hint-text">₹ Lakhs across indexed vehicles</span>
+          </div>
+          <div id="chart-brands" class="svg-wrap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>City, Fuel &amp; Transmission Averages</h3>
+            <span class="hint-text">Segment valuation comparison</span>
+          </div>
+          <div id="chart-segments" class="svg-wrap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Top Predictive Features</h3>
+            <span class="hint-text">Relative tree-split importance</span>
+          </div>
+          <div id="chart-features" class="svg-wrap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Actual vs Predicted (OOF Validation)</h3>
+            <span class="hint-text">Out-of-fold accuracy across all indexed cars</span>
+          </div>
+          <div id="chart-scatter" class="svg-wrap"></div>
+        </div>
+
+        <div class="panel full-span">
+          <div class="panel-head">
+            <h3>5-Fold Cross-Validation Benchmarks</h3>
+            <span class="hint-text">Evaluated strictly out-of-fold in ₹ Lakhs</span>
+          </div>
+          <table class="bench-table" id="bench-table">
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>R²</th>
+                <th>RMSE (Lakhs)</th>
+                <th>MAE (Lakhs)</th>
+                <th>MAPE</th>
+                <th>RMSLE</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js?v=4"></script>
+</body>
+</html>
