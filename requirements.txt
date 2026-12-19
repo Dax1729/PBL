@@ -1,0 +1,28 @@
+# VeloceValuate — Car Resale Value Prediction System
+# Project Requirements & Libraries (requirements.txt)
+
+# 1. Runtime Environment
+nodejs>=18.0.0          # Verified on Node.js v24.16.0
+
+# 2. Required Built-in Node.js Core Libraries (no npm install required)
+http                    # Built-in HTTP server & REST API routing (server.js)
+fs                      # File system I/O for artifacts & CSV loading (server.js, src/data.js, src/predictor.js)
+path                    # Cross-platform file path resolution (server.js, src/data.js, src/predictor.js)
+
+# 3. Third-Party Libraries
+# None — 0 external npm or Python dependencies are required.
+# All ML models (Ridge Regression, Random Forest, Gradient Boosted Trees),
+# preprocessing, and SVG visualizations are implemented natively.
+
+# 4. Internal Application Modules
+./src/data.js           # Feature engineering, unit normalization, model-family extraction
+./src/ml.js             # Ridge, CART Random Forest, GBDT inference & evaluation metrics
+./src/predictor.js      # Valuation engine, confidence intervals, 5-year projection, sensitivities
+./artifacts/model.json  # Pre-trained model weights, trees, preprocessor & market statistics
+
+# 5. Browser / Frontend Requirements (Zero external CDN libraries)
+# - Modern browser supporting HTML5, CSS3 Custom Properties, ES6+, fetch(), localStorage, and inline SVG
+# - Served from ./public/index.html, ./public/styles.css, and ./public/app.js
+
+# 6. Run Command
+# node server.js        # Starts web application at http://127.0.0.1:3000
